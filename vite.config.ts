@@ -14,6 +14,12 @@ export default defineConfig(({ isSsrBuild }) => ({
         tabWidth: 4,
         singleQuote: true,
         ignorePatterns: ['**/*.md', 'resources/views/**'],
+        overrides: [
+            {
+                files: ['resources/js/pages/Tasks/Index.vue'],
+                options: { tabWidth: 2 },
+            },
+        ],
     },
     plugins: lazyPlugins(() => [
         laravel({
