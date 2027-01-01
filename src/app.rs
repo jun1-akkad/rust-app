@@ -1,9 +1,11 @@
 use laravel::foundation::ApplicationBuilder;
 use laravel::{Application, inertia, model};
 
+use crate::config::services::Smtp;
 use crate::http::middleware::{HandleInertiaRequests, example_middleware};
 use crate::models::User;
 use crate::routes;
+use crate::support::smtp::SmtpTransport;
 
 laravel::db::migrations!(fn migrations = "database/migrations");
 
@@ -25,6 +27,11 @@ pub fn configure() -> ApplicationBuilder {
             middleware.web(|web| {
                 web.append(inertia::middleware(HandleInertiaRequests))
                     .append(example_middleware);
+            });
+        })
+        .with_services(|app| {
+            app.mail().extend("smtp", async |app, _mailer| {
+                SmtpTransport::new(app.config().section::<Smtp>())
             });
         })
 }
