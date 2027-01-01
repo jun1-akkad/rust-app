@@ -7,6 +7,13 @@
 - [Rust 製 Web フレームワーク Laravel Rust を試してみた](https://azukiazusa.dev/blog/try-laravel-rust)
 - [Inertia and Vue in Laravel Rust, for Laravel developers](https://rustlaravel.com/posts/inertia-and-vue-in-laravel-rust/)
 
+
+## laravel コマンドの準備
+~/.zshrc の末尾に以下の行を追加する
+```
+export PATH="$HOME/.laravel/bin:$PATH"
+```
+
 ## 開発環境の構築
 
 PostgreSQL, Redis, MailPit はDocker で動かすこととした。  
