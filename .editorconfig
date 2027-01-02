@@ -13,6 +13,3 @@ trim_trailing_whitespace = false
 
 [*.tsx]
 indent_size = 2
-
-[resources/js/pages/Tasks/Index.vue]
-indent_size = 2
