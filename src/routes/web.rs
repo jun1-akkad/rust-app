@@ -1,10 +1,17 @@
+use laravel::auth::RedirectIfAuthenticated;
 use laravel::prelude::*;
 
-use crate::http::handlers::{tasks, welcome};
+use crate::http::handlers::{auth, home, tasks, welcome};
 
 pub fn routes(route: &mut Router) {
-    // ビューを指定したルーティング
-    route.inertia("/", "Home");
+    route.get("/", home::show);
+
+    route.middleware(RedirectIfAuthenticated).group(|route| {
+        route.get("/login", auth::show_login);
+        route.post("/login", auth::login);
+    });
+
+    route.post("/logout", auth::logout);
 
     // ハンドラを使ったルーティング
     route.get("/welcome", welcome::show);

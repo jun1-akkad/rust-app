@@ -10,6 +10,7 @@ pub async fn database() -> laravel::Result<()> {
     create!(User::factory() {
         name: "Test User",
         email: "test@example.com",
+        password: "pass",  // 自動でハッシュ化される
     })
     .await?;
 
