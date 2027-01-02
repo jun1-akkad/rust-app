@@ -7,7 +7,9 @@ import { Form, Head, Link } from '@inertiajs/vue3';
 
     <main class="mx-auto flex min-h-screen max-w-xl flex-col justify-center bg-white px-4 py-10">
         <h1 class="text-2xl font-bold text-neutral-900">ログイン</h1>
-        <p class="mt-2 text-sm text-neutral-600">メールアドレス(test@example.com)と、パスワード(pass)を入力してください。</p>
+        <p class="mt-2 text-sm text-neutral-600">
+            メールアドレス(test@example.com)と、パスワード(pass)を入力してください。
+        </p>
 
         <Form
             action="/login"
@@ -66,7 +68,11 @@ import { Form, Head, Link } from '@inertiajs/vue3';
             </button>
         </Form>
 
-        <p class="mt-6 text-sm">
+        <p class="mt-6 text-sm text-neutral-600">
+            アカウントがない場合は
+            <Link href="/signup" class="text-blue-600 hover:underline">ユーザー登録</Link>
+        </p>
+        <p class="mt-2 text-sm">
             <Link href="/" class="text-blue-600 hover:underline">ホームに戻る</Link>
         </p>
     </main>

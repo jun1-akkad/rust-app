@@ -25,7 +25,10 @@ defineProps<{
             <Form v-if="auth.user" action="/logout" method="post">
                 <button type="submit" class="text-sm text-blue-600 hover:underline">ログアウト</button>
             </Form>
-            <Link v-else href="/login" class="text-sm text-blue-600 hover:underline">ログイン</Link>
+            <div v-else class="flex items-center gap-4">
+                <Link href="/login" class="text-sm text-blue-600 hover:underline">ログイン</Link>
+                <Link href="/signup" class="text-sm text-blue-600 hover:underline">ユーザー登録</Link>
+            </div>
         </div>
 
         <p v-if="auth.user" class="mt-4 text-sm text-neutral-600">{{ auth.user.name }} としてログインしています。</p>

@@ -1,7 +1,7 @@
 use laravel::auth::RedirectIfAuthenticated;
 use laravel::prelude::*;
 
-use crate::http::handlers::{auth, home, tasks, welcome};
+use crate::http::handlers::{auth, home, signup, tasks, welcome};
 
 pub fn routes(route: &mut Router) {
     route.get("/", home::show);
@@ -9,6 +9,8 @@ pub fn routes(route: &mut Router) {
     route.middleware(RedirectIfAuthenticated).group(|route| {
         route.get("/login", auth::show_login);
         route.post("/login", auth::login);
+        route.inertia("/signup", "auth/SignUp");
+        route.post("/signup", signup::sign_up);
     });
 
     route.post("/logout", auth::logout);
