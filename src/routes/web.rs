@@ -1,10 +1,36 @@
+use laravel::auth::{Authenticate, RedirectIfAuthenticated, RequirePassword};
+use laravel::http::middleware::Throttle;
 use laravel::prelude::*;
 
-use crate::http::handlers::{tasks, welcome};
+use crate::http::handlers::*;
 
 pub fn routes(route: &mut Router) {
-    // ビューを指定したルーティング
-    route.inertia("/", "Home");
+    route.get("/", home::show);
+
+    // 未ログイン時のルーティング
+    route.middleware(RedirectIfAuthenticated).group(|route| {
+        route.get("/login", auth::show_login);
+        route.post("/login", auth::login);
+        route.inertia("/signup", "auth/SignUp");
+        route.post("/signup", signup::sign_up);
+    });
+
+    // ログイン時のルーティング
+    route.middleware(Authenticate).group(|route| {
+        route.get("/member", member::show);
+
+        route.get("/confirm-password", password::show);
+
+        route
+            .post("/confirm-password", password::confirm)
+            .middleware(Throttle::per_minute(5));
+    });
+
+    route
+        .get("/settings/security", dashboard::show)
+        .middleware(RequirePassword::default());
+
+    route.post("/logout", auth::logout);
 
     // ハンドラを使ったルーティング
     route.get("/welcome", welcome::show);

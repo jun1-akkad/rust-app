@@ -1,4 +1,5 @@
 use laravel::foundation::ApplicationBuilder;
+use laravel::time::ToSpan;
 use laravel::{Application, inertia, model};
 
 use crate::config::services::Smtp;
@@ -14,7 +15,7 @@ pub fn configure() -> ApplicationBuilder {
         .with_migrations(migrations())
         .with_schema(laravel::db::schema!("database/schema"))
         .with_auth(|auth, _| {
-            auth.session::<model::Users<User>>();
+            auth.session::<model::Users<User>>().remember_for(1.days()); // ログイン状態を保持する期限を1日に設定
         })
         .with_routing(|routing, _| {
             routing

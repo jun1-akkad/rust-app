@@ -27,5 +27,48 @@ laravel dev
 ## フロントエンドをVue.js に差し替え
 
 Laravel Rust のフロントエンドのデフォルトはReact。  
-今回はRust とPHP の違いに注力したい。  
-余計な学習コストを避けるためにも、使い慣れたVue.js に差し替える。
+今回はRust とPHP の違いに注力したいため、余計な学習コストを避けるためにも、使い慣れたVue.js に差し替える。
+
+プロジェクト作成時に、laravel コマンドに`--inertia-vue` オプションを指定することで、差し替える必要がなくなるっぽい。。。
+```
+laravel new <<project-name>> --inertia-vue
+```
+
+## 認証機能を試してみる
+[Authentication](https://laravel.com/rust/docs/authentication)
+
+### Inertia の履歴暗号化（ログアウト後の「戻る」対策）
+ログアウト後にブラウザの戻るボタンで認証済み画面が表示されないよう、src/http/middleware/handle_inertia_requests.rs で、履歴暗号化を有効化する。
+
+```rust
+// src/http/middleware/handle_inertia_requests.rs
+
+impl inertia::Middleware for HandleInertiaRequests {
+    // ...
+ 
+    fn configure(&self, config: inertia::Config) -> inertia::Config {
+        config.encrypt_history(true)
+    }
+}
+```
+
+### ログイン用のページを作成する
+- resources/js/pages/auth/Login.vue（ログインフォーム）
+- src/http/handlers/auth.rs（認証関連のハンドラ）
+
+#### ハンドラのカスタマイズ
+```rust
+// src/http/handlers/auth.rs
+use laravel::auth::Auth;
+use laravel::prelude::*;
+use laravel::rate_limit::Limit;
+
+pub async fn login(auth: Auth<User>, form: Valid<Login>) -> laravel::Result<Redirect> {
+    auth.attempt(&form.email, &form.password)
+        .remember(form.remember)  // ログイン状態を保持する。有効期限はデフォルト400日間。src/app.rs でカスタマイズ可能
+        .throttle(Limit::per_minute(3))  // 1分回に3回まで。以降は429 をレスポンスする 
+        .await?;
+
+    Ok(Redirect::intended(dashboard::show, ()))
+}
+```
