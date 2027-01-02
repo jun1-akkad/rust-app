@@ -8,7 +8,7 @@ async fn the_login_page_renders(app: Application) -> laravel::Result<()> {
         .await
         .assert_ok()
         .assert_inertia()
-        .component("auth/Login");
+        .component("Auth/Login");
 
     Ok(())
 }

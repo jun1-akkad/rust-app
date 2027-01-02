@@ -16,12 +16,23 @@ export PATH="$HOME/.laravel/bin:$PATH"
 
 ## 開発環境の構築
 
+clone 後の初回起動前には、以下のコマンドで環境を整える必要がある。
+```bash
+laravel key:generate
+npm install
+```
+
 PostgreSQL, Redis, MailPit はDocker で動かすこととした。  
 そのため、開発環境で動作確認を行うには、以下のコマンドを実行する。
 
-```
+```bash
 docker compose up -d
 laravel dev
+```
+
+初回はDB のマイグレートが必要。
+```bash
+laravel migrate --seed
 ```
 
 ## フロントエンドをVue.js に差し替え

@@ -8,7 +8,7 @@ async fn the_signup_page_renders(app: Application) {
         .await
         .assert_ok()
         .assert_inertia()
-        .component("auth/SignUp");
+        .component("Auth/SignUp");
 }
 
 #[laravel::test]
