@@ -1,7 +1,8 @@
-use laravel::auth::{Authenticate, RedirectIfAuthenticated};
+use laravel::auth::{Authenticate, RedirectIfAuthenticated, RequirePassword};
+use laravel::http::middleware::Throttle;
 use laravel::prelude::*;
 
-use crate::http::handlers::{auth, home, member, signup, tasks, welcome};
+use crate::http::handlers::*;
 
 pub fn routes(route: &mut Router) {
     route.get("/", home::show);
@@ -17,7 +18,17 @@ pub fn routes(route: &mut Router) {
     // ログイン時のルーティング
     route.middleware(Authenticate).group(|route| {
         route.get("/member", member::show);
+
+        route.get("/confirm-password", password::show);
+
+        route
+            .post("/confirm-password", password::confirm)
+            .middleware(Throttle::per_minute(5));
     });
+
+    route
+        .get("/settings/security", dashboard::show)
+        .middleware(RequirePassword::default());
 
     route.post("/logout", auth::logout);
 

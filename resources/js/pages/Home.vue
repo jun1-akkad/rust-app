@@ -33,6 +33,9 @@ defineProps<{
                 <li>
                     <Link href="/welcome" class="text-sm text-blue-600 hover:underline">Welcome</Link>
                 </li>
+                <li>
+                    <Link href="/settings/security" class="text-sm text-blue-600 hover:underline">Security</Link>
+                </li>
             </ul>
 
             <p v-if="auth.via_remember" class="mt-4 text-sm text-neutral-600">ログイン状態を保持しています。</p>
